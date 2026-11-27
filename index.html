@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b0f06" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>King Return · عودة الملك</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1b0f06; overflow: hidden; touch-action: none;
+      -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+    #game { position: fixed; inset: 0; }
+    #game canvas { display: block; }
+    #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      color: #f1dfb8; font-family: system-ui, sans-serif; background: #1b0f06; z-index: 5; transition: opacity .4s; }
+    #boot.hide { opacity: 0; pointer-events: none; }
+    /* the game is landscape: ask phone users to rotate the device */
+    #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #1b0f06; color: #f1dfb8;
+      align-items: center; justify-content: center; flex-direction: column; text-align: center; font-family: system-ui, sans-serif; padding: 24px; }
+    #rotate .ph { width: 54px; height: 94px; border: 5px solid #e8b84a; border-radius: 10px; margin-bottom: 22px; animation: rot 2.2s ease-in-out infinite; }
+    @keyframes rot { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+    @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
+    #boot .bar { width: 220px; height: 6px; background: #3a2412; border-radius: 3px; margin-top: 16px; overflow: hidden; }
+    #boot .bar i { display: block; height: 100%; width: 0; background: #e8b84a; transition: width .2s; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-J9P3LvwP.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/phaser-Pd2ESoD5.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BlHoR37c.css">
+</head>
+<body>
+  <div id="boot"><div style="font-size:26px;letter-spacing:2px">KING RETURN</div><div class="bar"><i id="bootbar"></i></div></div>
+  <div id="game"></div>
+  <div id="rotate"><div class="ph"></div><div style="font-size:22px;margin-bottom:6px">دوّر الهاتف بالعرض</div><div style="font-size:16px;opacity:.8">Rotate your phone to landscape</div></div>
+</body>
+</html>
