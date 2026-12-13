@@ -3,7 +3,7 @@ window.SPONSOR = { name: '', logo: '' };
 (() => {
   const S = window.SPONSOR;
   const demo = new URLSearchParams(location.search).has('sponsor');
-  S.on = !!S.name || demo; // without a sponsor, players see nothing unless the link has ?sponsor=1
+  S.on = true; // placeholder is shown to everyone until a real sponsor is filled in
   if (!S.on) return;
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1b0f06;color:#f1dfb8;font-family:Cairo,system-ui,sans-serif;direction:rtl;font-weight:700';
@@ -29,5 +29,5 @@ window.SPONSOR = { name: '', logo: '' };
       if (between) setTimeout(() => { s.scene.pause(); show(() => s.scene.resume()); }, 0);
     });
   }, 50);
-  if (demo) show();
+  if (demo) show(); // ?sponsor=1 also shows it right away
 })();
